@@ -217,20 +217,36 @@
     }
     return placeholderSVG(photoType(rep, i), rep.id + "-" + i);
   }
+  /* Miniatura (mniejszy plik z podfolderu min/) – używana w galerii, na kartach i na mapie.
+     Działa, gdy reportaż ma ustawione miniatury: true; jeśli miniatury brak, wczyta się pełne zdjęcie. */
+  function thumbSrc(rep, i) {
+    var z = (rep.zdjecia || [])[i];
+    if (rep.miniatury && z && z.plik && !/^(https?:)?\/\//.test(z.plik) && z.plik.indexOf("/") === -1) {
+      return "zdjecia/" + rep.id + "/min/" + z.plik;
+    }
+    return photoSrc(rep, i);
+  }
   function coverIndex(rep) {
     var n = (rep.zdjecia || []).length;
     var k = rep.okladka || 0;
     return n ? Math.min(Math.max(k, 0), n - 1) : 0;
   }
-  function imgTag(rep, i, extra) {
+  function imgTag(rep, i, extra, thumb) {
     var z = (rep.zdjecia || [])[i] || {};
-    return '<img src="' + esc(photoSrc(rep, i)) + '" alt="' + esc(z.opis || rep.tytul) + '" data-ph-type="' + esc(photoType(rep, i)) +
-      '" data-ph-seed="' + esc(rep.id + "-" + i) + '" ' + (extra || "") + ">";
+    var src = thumb ? thumbSrc(rep, i) : photoSrc(rep, i);
+    var full = photoSrc(rep, i);
+    return '<img src="' + esc(src) + '" alt="' + esc(z.opis || rep.tytul) + '" data-ph-type="' + esc(photoType(rep, i)) +
+      '" data-ph-seed="' + esc(rep.id + "-" + i) + '"' + (src !== full ? ' data-full="' + esc(full) + '"' : "") + " " + (extra || "") + ">";
   }
-  // Gdy wskazany plik zdjęcia nie istnieje – pokaż grafikę zastępczą
+  // Brak miniatury → pełne zdjęcie; brak zdjęcia → grafika zastępcza
   document.addEventListener("error", function (e) {
     var el = e.target;
-    if (el && el.tagName === "IMG" && el.dataset.phType && !el.dataset.phDone) {
+    if (!el || el.tagName !== "IMG") return;
+    if (el.dataset.full) {
+      var full = el.dataset.full;
+      delete el.dataset.full;
+      el.src = full;
+    } else if (el.dataset.phType && !el.dataset.phDone) {
       el.dataset.phDone = "1";
       el.src = placeholderSVG(el.dataset.phType, el.dataset.phSeed);
     }
@@ -260,8 +276,7 @@
     });
   }
   function popupHTML(rep) {
-    return '<div class="popup"><img src="' + esc(photoSrc(rep, coverIndex(rep))) + '" alt="" data-ph-type="' + esc(photoType(rep, coverIndex(rep))) +
-      '" data-ph-seed="' + esc(rep.id + "-" + coverIndex(rep)) + '"><div class="popup__body"><h3>' + esc(rep.tytul) + "</h3><p>" +
+    return '<div class="popup">' + imgTag(rep, coverIndex(rep), "", true) + '<div class="popup__body"><h3>' + esc(rep.tytul) + "</h3><p>" +
       esc([rep.rzeka, fmtDate(rep.data)].filter(Boolean).join(" · ")) + '</p><a href="reportaz.html?id=' + encodeURIComponent(rep.id) +
       '">Zobacz fotoreportaż →</a></div></div>';
   }
@@ -337,7 +352,7 @@
   window.HT = {
     CONFIG: CONFIG, TYPY: TYPY, REPORTAZE: REPORTAZE,
     icon: icon, esc: esc, plural: plural, fmtDate: fmtDate, typ: typ, badges: badges, byDateDesc: byDateDesc, normalize: normalize,
-    findReportaz: findReportaz, photoSrc: photoSrc, photoType: photoType, coverIndex: coverIndex, imgTag: imgTag,
+    findReportaz: findReportaz, photoSrc: photoSrc, thumbSrc: thumbSrc, photoType: photoType, coverIndex: coverIndex, imgTag: imgTag,
     placeholderSVG: placeholderSVG, createMap: createMap, markerIcon: markerIcon, popupHTML: popupHTML, initChrome: initChrome
   };
 })();

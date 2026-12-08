@@ -52,9 +52,13 @@ Gdy pole `plik` jest puste albo pliku nie ma, strona pokazuje grafikę zastępcz
 
 **Źródła:** w polu `zrodla` możesz podać, skąd pochodzą dane techniczne. Pojawią się pod tabelą parametrów.
 
-**Zdjęcia:** przed wrzuceniem zmniejsz je do ok. 2000 px szerokości (np. za darmo na [squoosh.app](https://squoosh.app)). Zdjęcie powinno ważyć 200–500 kB. Strona będzie się szybko ładować, a repozytorium nie przekroczy limitu GitHuba (zalecane do 1 GB, czyli kilka tysięcy zdjęć).
+**Zdjęcia:** przed wrzuceniem zmniejsz je do ok. 2000 px szerokości (np. za darmo na [squoosh.app](https://squoosh.app)). Zdjęcie powinno ważyć 200–500 kB. Strona będzie się szybko ładować, a repozytorium nie przekroczy limitu GitHuba (zalecane do 1 GB, czyli kilka tysięcy zdjęć). Zmniejszanie usuwa też z pliku dane EXIF, w tym współrzędne GPS z telefonu.
 
-> ⚠️ Reportaż **Stopień Wodny Kościuszko** w `data/reportaze.js` jest **przykładowy**. Ma zmyśloną datę wyjazdu i grafiki zastępcze zamiast zdjęć. Dane techniczne pochodzą z Wikipedii (źródło jest podane na stronie reportażu). Uzupełnij go własną relacją i zdjęciami (folder `zdjecia/stopien-kosciuszko/`) albo użyj jako wzoru dla kolejnych wyjazdów.
+**Miniatury (opcjonalnie):** przy dużej galerii wrzuć dodatkowo kopie o szerokości ok. 800 px do `zdjecia/<id>/min/` (te same nazwy plików) i dopisz w reportażu `miniatury: true`. Galeria i karty pokażą lekkie miniatury, a po kliknięciu otworzy się pełne zdjęcie. Tak jest zrobione w reportażu Stopnia Wodnego Kościuszko.
+
+**Osoby na zdjęciach:** publikuj zdjęcia, na których da się rozpoznać ludzi, tylko za ich zgodą (RODO).
+
+> ℹ️ Dane techniczne w reportażu **Stopień Wodny Kościuszko** pochodzą z Wikipedii (źródło jest podane na stronie reportażu). Warto je potwierdzić u zarządcy obiektu. Ostatni akapit relacji to szkic napisany na podstawie zdjęć, więc poprawcie go po swojemu.
 
 ## Podgląd na własnym komputerze
 

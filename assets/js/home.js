@@ -146,7 +146,7 @@
     var n = (r.zdjecia || []).length;
     var url = "reportaz.html?id=" + encodeURIComponent(r.id);
     return '<article class="card reveal">' +
-      '<div class="card__media">' + HT.imgTag(r, ci, 'loading="lazy" width="800" height="500"') +
+      '<div class="card__media">' + HT.imgTag(r, ci, 'loading="lazy" decoding="async" width="800" height="500"', true) +
       (r.demo ? '<span class="card__demo">Przykład</span>' : "") +
       (n ? '<span class="card__photos">' + icon("camera") + n + " zdj.</span>" : "") + "</div>" +
       '<div class="card__body">' + HT.badges(r) +

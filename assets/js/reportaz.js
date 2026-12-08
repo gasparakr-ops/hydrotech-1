@@ -62,7 +62,7 @@
   if (photos.length) {
     html += '<h2 style="margin-top:40px">Galeria</h2><div class="gallery">' + photos.map(function (z, i) {
       return '<button type="button" class="gallery__item" data-open="' + i + '" aria-label="Powiększ: ' + esc(z.opis || "zdjęcie " + (i + 1)) + '">' +
-        HT.imgTag(rep, i, 'loading="lazy" width="800" height="500"') +
+        HT.imgTag(rep, i, 'loading="lazy" decoding="async" width="800" height="533"', true) +
         (z.opis ? '<span class="gallery__cap">' + esc(z.opis) + "</span>" : "") + "</button>";
     }).join("") + "</div>";
   }
