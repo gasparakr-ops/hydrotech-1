@@ -58,6 +58,9 @@
   }
   if (rep.lead) html += '<p class="rlead">' + esc(rep.lead) + "</p>";
   html += '<div class="rtext">' + (rep.tresc || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+  if (rep.artykul && rep.artykul.url) {
+    html += '<div class="notice">' + icon("info") + '<p>Przeczytaj też nasz artykuł: <a href="' + esc(rep.artykul.url) + '">' + esc(rep.artykul.tytul || "artykuł") + "</a>.</p></div>";
+  }
 
   if (photos.length) {
     html += '<h2 style="margin-top:40px">Galeria</h2><div class="gallery">' + photos.map(function (z, i) {
@@ -69,6 +72,11 @@
   html += "</article>";
 
   html += '<aside class="raside">';
+  if (rep.artykul && rep.artykul.url) {
+    html += '<div class="panel"><h2>Artykuł</h2><p><strong>' + esc(rep.artykul.tytul || "Przeczytaj artykuł") + "</strong></p>" +
+      (rep.artykul.opis ? '<p class="panel__note">' + esc(rep.artykul.opis) + "</p>" : "") +
+      '<a class="btn btn--navy btn--sm" href="' + esc(rep.artykul.url) + '">Czytaj artykuł</a></div>';
+  }
   if (paramKeys.length) {
     html += '<div class="panel"><h2>Parametry techniczne</h2><dl class="params">' + paramKeys.map(function (k) {
       return "<div><dt>" + esc(k) + "</dt><dd>" + esc(params[k]) + "</dd></div>";
