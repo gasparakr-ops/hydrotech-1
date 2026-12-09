@@ -33,6 +33,11 @@ window.HYDROTECH_REPORTAZE = [
     wspolrzedne: [50.0308, 19.8192],
     data: "2026-11-28",
     autorzy: ["Zespół HYDROTECH"],
+    artykul: {
+      tytul: "Stopień Wodny Kościuszko – brama do taniego transportu Wisłą",
+      opis: "Relacja z wyjścia i analiza inwestycyjna: barki, dwa porty, przychody.",
+      url: "artykul-stopien-kosciuszko.html"
+    },
     lead:
       "Stopień wodny na Wiśle tuż przy zachodniej granicy Krakowa – z jazem, śluzą komorową, przepławką dla ryb i małą elektrownią wodną.",
     tresc: [

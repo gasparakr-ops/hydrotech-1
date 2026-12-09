@@ -1,0 +1,144 @@
+/* =========================================================
+   HYDROTECH – styl artykułu (np. artykul-stopien-kosciuszko.html)
+   Korzysta ze zmiennych i klas z style.css (rhead, rcover, rbody, panel).
+   ========================================================= */
+
+.rhead--article .container { padding-bottom: 130px; }
+.badge--light { --c: #fff; }
+
+/* Spis treści w panelu bocznym */
+.toc { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; border-bottom: 1px solid var(--line); }
+.toc li:last-child { border-bottom: 0; }
+.toc a { display: flex; gap: 10px; padding: 9px 0; font-size: 14px; font-weight: 500; color: var(--pk-navy); text-decoration: none; line-height: 1.35; }
+.toc a::before { content: counter(toc); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--sky-200); color: var(--pk-navy); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.toc a:hover { color: var(--wisie-blue); }
+
+/* Liczby na start */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin: 8px 0 6px; }
+.kpi { background: #fff; padding: 18px 16px; }
+.kpi strong { display: block; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; color: var(--pk-navy); font-weight: 700; }
+.kpi span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.atext .kpis__note { font-size: 13px; color: var(--muted); margin: 0 0 32px; }
+
+/* Treść */
+.atext h2 { font-size: clamp(24px, 2.4vw, 30px); margin: 48px 0 14px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.atext h3 { font-size: 18px; margin: 0 0 8px; }
+.atext p, .atext li { font-size: 17px; color: var(--ink-2); }
+.atext strong { color: var(--ink); }
+
+/* Zdjęcia w tekście */
+.afig { margin: 24px 0 28px; }
+.afig__grid { display: grid; gap: 10px; }
+.afig--duo .afig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.afig--trio .afig__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.afig__btn { display: block; width: 100%; padding: 0; border: 0; background: var(--sky-200); border-radius: var(--radius-lg); overflow: hidden; cursor: zoom-in; position: relative; }
+.afig__btn img { width: 100%; height: auto; transition: transform .4s, filter .3s; }
+.afig--duo img, .afig--trio img { aspect-ratio: 4 / 3; object-fit: cover; height: 100%; }
+.afig--single img { aspect-ratio: 16 / 9; object-fit: cover; }
+.afig__btn:hover img { transform: scale(1.03); filter: brightness(.94); }
+.afig figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+/* Ramka „Szansa dla inwestora” */
+.chance { background: var(--sky-100); border: 1px solid var(--sky-200); border-radius: var(--radius-lg); padding: 18px 20px; margin: 20px 0 8px; }
+.chance__label { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--wisie-blue); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+.chance p { margin: 0; color: var(--pk-navy); font-size: 16px; }
+
+/* Bilans (SWOT) */
+.swot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.swot__box { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius-lg); padding: 16px 18px; background: #fff; }
+.swot__box h3 { color: var(--c); }
+.swot__box ul { margin: 0; padding-left: 18px; }
+.swot__box li { font-size: 15px; margin-bottom: 4px; }
+.swot__box--s { --c: #18a338; }
+.swot__box--w { --c: #c25b00; }
+.swot__box--o { --c: #006faa; }
+.swot__box--t { --c: #b3261e; }
+
+/* Lista kierunków inwestycji */
+.ideas { list-style: none; counter-reset: idea; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+.ideas li { counter-increment: idea; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; margin: 0; }
+.ideas li::before { content: counter(idea); width: 40px; height: 40px; border-radius: 50%; background: var(--pk-navy); color: #fff; font-weight: 700; font-size: 18px; display: grid; place-items: center; }
+.ideas h3 { margin: 2px 0 4px; }
+.ideas p { margin: 0; font-size: 15px; }
+
+/* Zaproszenie i źródła */
+.invite { margin: 48px 0 0; padding: 28px; border-radius: var(--radius-lg); color: #fff; background: linear-gradient(135deg, var(--pk-navy) 0%, var(--wisie-navy) 100%); }
+.invite h2 { color: #fff; margin: 0 0 8px; }
+.invite p { color: #d6e3f3; margin: 0 0 18px; }
+.invite__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.sources { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sources h2 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--wisie-blue); margin: 0 0 10px; }
+.sources ol { margin: 0; padding-left: 20px; }
+.sources li { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+
+.atext .sources .panel__note { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .raside--article { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .afig--trio .afig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .afig--trio .afig__grid > :first-child { grid-column: 1 / -1; }
+  .swot { grid-template-columns: 1fr; }
+  .atext p, .atext li { font-size: 16px; }
+  .invite { padding: 22px 18px; }
+}
+
+/* Okładka artykułu wypełnia ramkę 21:9 (4:3 na telefonie) */
+.rcover .afig__btn, .rcover .afig__btn img { height: 100%; }
+.rcover .afig__btn img { object-fit: cover; }
+
+/* Tabele z wyliczeniami */
+.calc { width: 100%; border-collapse: collapse; margin: 16px 0 6px; font-size: 15px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.calc th, .calc td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.calc th { background: var(--sky-50); color: var(--pk-navy); font-size: 13px; font-weight: 700; }
+.calc td.num, .calc th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc tr:last-child td { border-bottom: 0; }
+.calc td strong { color: var(--pk-navy); }
+.atext .calc__note { font-size: 13px; color: var(--muted); margin: 6px 0 20px; }
+
+/* Słupki przychodu */
+.bars { display: grid; gap: 10px; margin: 18px 0 8px; }
+.bar { display: grid; grid-template-columns: 92px minmax(0, 1fr) 132px; gap: 12px; align-items: center; font-size: 14px; }
+.bar__label { color: var(--ink-2); font-weight: 600; }
+.bar__track { background: var(--sky-100); border-radius: 4px; height: 34px; position: relative; }
+.bar__fill { height: 100%; border-radius: 4px; background: var(--wisie-blue); min-width: 4px; }
+.bar__fill--lo { position: absolute; left: 0; top: 0; background: var(--pk-navy); }
+.bar__val { font-weight: 700; color: var(--pk-navy); white-space: nowrap; font-size: 14px; text-align: right; }
+.bars__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.bars__legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+/* Lista punktów w treści */
+.atext .ticks { padding-left: 20px; margin: 0 0 1em; }
+.atext .ticks li { margin-bottom: 6px; }
+
+@media (max-width: 600px) {
+  .calc { font-size: 14px; }
+  .calc thead { display: none; }
+  .calc tr { display: grid; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .calc tr:last-child { border-bottom: 0; }
+  .calc td { display: flow-root; border: 0; padding: 3px 0; text-align: left; }
+  .calc td.num { text-align: left; white-space: normal; }
+  .calc td::before { content: attr(data-l); float: left; width: 10.5em; padding-right: 8px; color: var(--muted); font-size: 13px; }
+  .calc td:first-child::before { content: none; }
+  .bar { grid-template-columns: 64px minmax(0, 1fr) 112px; gap: 8px; font-size: 13px; }
+  .bar__val { font-size: 13px; }
+}
+
+/* Relacja z wyjścia terenowego */
+.relacja { background: var(--sky-50); border: 1px solid var(--sky-200); border-radius: var(--radius-lg); padding: 24px 26px 10px; margin: 0 0 8px; }
+.relacja__label { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--pk-navy); border-radius: 999px; padding: 3px 12px; }
+.relacja h2 { margin: 12px 0 14px; }
+.atext .relacja p { color: var(--ink); }
+
+/* Galeria pod relacją */
+.afig--gallery .afig__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.afig--gallery img { aspect-ratio: 4 / 3; object-fit: cover; height: 100%; }
+.atext h2.part-title { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .relacja { padding: 18px 16px 4px; }
+  .afig--gallery .afig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
