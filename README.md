@@ -44,7 +44,6 @@ assets/vendor/leaflet – biblioteka map Leaflet (licencja BSD-2)
    ]
    ```
 5. Usuń linijkę `demo: true`.
-6. Gdy zastąpisz już wszystkie przykłady, ustaw w `data/config.js` wartość `pokazInfoDemo: false`.
 
 Gdy pole `plik` jest puste albo pliku nie ma, strona pokazuje grafikę zastępczą z napisem „Miejsce na Twoje zdjęcie”.
 
