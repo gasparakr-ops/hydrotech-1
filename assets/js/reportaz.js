@@ -53,9 +53,6 @@
 
   // Treść + panel boczny
   html += '<div class="container rbody"><article>';
-  if (rep.demo && HT.CONFIG.pokazInfoDemo) {
-    html += '<div class="notice">' + icon("info") + "<p>To jest <strong>przykładowy</strong> fotoreportaż. Uzupełnij datę wyjazdu, relację i zdjęcia w pliku <code>data/reportaze.js</code>.</p></div>";
-  }
   if (rep.lead) html += '<p class="rlead">' + esc(rep.lead) + "</p>";
   html += '<div class="rtext">' + (rep.tresc || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
   if (rep.artykul && rep.artykul.url) {

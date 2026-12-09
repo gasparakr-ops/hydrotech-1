@@ -24,10 +24,7 @@ window.HYDROTECH_CONFIG = {
     "Działamy na WIŚiE Politechniki Krakowskiej i zrzeszamy studentów, których kręci budownictwo wodne oraz inżynieria środowiska – ale przede wszystkim tworzymy zgraną ekipę.",
     "U nas nauka idzie w parze z praktyką i integracją: analizujemy wielkie inwestycje hydrotechniczne, rozwijamy umiejętności techniczne, jeździmy na wyjazdy i poznajemy ludzi z różnych roczników w świetnej atmosferze. 🤝💙",
     "Obserwuj nasz profil, żeby być na bieżąco z tym, co u nas słychać! ✨🌊"
-  ],
-
-  // true = pokazuj informację, że na stronie są przykładowe treści. Zmień na false po dodaniu własnych reportaży.
-  pokazInfoDemo: true
+  ]
 };
 
 /*

@@ -208,21 +208,6 @@
     });
   }
 
-  /* Informacja o treściach przykładowych */
-  (function demoNotice() {
-    var el = document.getElementById("demo-notice");
-    if (!el) return;
-    var hasDemo = ALL.some(function (r) { return r.demo; });
-    var dismissed = false;
-    try { dismissed = sessionStorage.getItem("ht-demo-off") === "1"; } catch (e) {}
-    if (!HT.CONFIG.pokazInfoDemo || !hasDemo || dismissed) return;
-    el.hidden = false;
-    el.insertAdjacentHTML("afterbegin", icon("info"));
-    el.querySelector("button").addEventListener("click", function () {
-      el.hidden = true;
-      try { sessionStorage.setItem("ht-demo-off", "1"); } catch (e) {}
-    });
-  })();
 
   /* ======================================================
      4. Mapa obiektów
