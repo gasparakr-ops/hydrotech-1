@@ -275,9 +275,13 @@
       popupAnchor: [0, -30]
     });
   }
+  // Adres reportażu: własna podstrona (pole "strona") albo reportaz.html?id=...
+  function reportUrl(rep) {
+    return rep.strona || "reportaz.html?id=" + encodeURIComponent(rep.id);
+  }
   function popupHTML(rep) {
     return '<div class="popup">' + imgTag(rep, coverIndex(rep), "", true) + '<div class="popup__body"><h3>' + esc(rep.tytul) + "</h3><p>" +
-      esc([rep.rzeka, fmtDate(rep.data)].filter(Boolean).join(" · ")) + '</p><a href="reportaz.html?id=' + encodeURIComponent(rep.id) +
+      esc([rep.rzeka, fmtDate(rep.data)].filter(Boolean).join(" · ")) + '</p><a href="' + esc(reportUrl(rep)) +
       '">Zobacz fotoreportaż →</a></div></div>';
   }
 
@@ -352,7 +356,7 @@
   window.HT = {
     CONFIG: CONFIG, TYPY: TYPY, REPORTAZE: REPORTAZE,
     icon: icon, esc: esc, plural: plural, fmtDate: fmtDate, typ: typ, badges: badges, byDateDesc: byDateDesc, normalize: normalize,
-    findReportaz: findReportaz, photoSrc: photoSrc, thumbSrc: thumbSrc, photoType: photoType, coverIndex: coverIndex, imgTag: imgTag,
+    findReportaz: findReportaz, photoSrc: photoSrc, thumbSrc: thumbSrc, reportUrl: reportUrl, photoType: photoType, coverIndex: coverIndex, imgTag: imgTag,
     placeholderSVG: placeholderSVG, createMap: createMap, markerIcon: markerIcon, popupHTML: popupHTML, initChrome: initChrome
   };
 })();

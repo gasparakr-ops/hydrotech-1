@@ -60,8 +60,8 @@
       <div class="container">
         <nav class="crumbs" aria-label="Okruszki">
           <a href="./">Strona główna</a><span aria-hidden="true">/</span>
-          <a href="reportaz.html?id=stopien-kosciuszko">Stopień Wodny Kościuszko</a><span aria-hidden="true">/</span>
-          <span>Transport i porty</span>
+          <a href="./#reportaze">Fotoreportaże</a><span aria-hidden="true">/</span>
+          <span>Stopień Wodny Kościuszko</span>
         </nav>
         <div class="badges">
           <span class="badge badge--light">Artykuł</span>
@@ -293,12 +293,18 @@
           <li><div><h3>Zaproponować miastu linię wodną</h3><p>Przystanek w porcie przy stopniu Kościuszko i kursy do centrum w ramach komunikacji miejskiej.</p></div></li>
         </ol>
 
+        <section class="agallery" aria-labelledby="galeria">
+          <h2 id="galeria" class="part-title">Galeria – wszystkie zdjęcia z wyjazdu</h2>
+          <p class="agallery__note"><span data-galeria-liczba></span>Zdjęcia są ułożone w kolejności, w jakiej je robiliśmy. Kliknij zdjęcie, żeby je powiększyć.</p>
+          <div class="gallery" data-galeria="stopien-kosciuszko"></div>
+        </section>
+
         <section class="invite" aria-labelledby="zapro">
           <h2 id="zapro">Chcesz porozmawiać o tym miejscu?</h2>
           <p>Jako koło naukowe chętnie podzielimy się zdjęciami, obserwacjami z wyjazdu i wyliczeniami. Napisz do nas: hydrotech.edu.pk@gmail.com</p>
           <div class="invite__actions">
             <a class="btn btn--primary" href="mailto:hydrotech.edu.pk@gmail.com" data-icon="mail">Napisz do koła</a>
-            <a class="btn btn--ghost" href="reportaz.html?id=stopien-kosciuszko" data-icon="camera">Zobacz fotoreportaż z wyjazdu</a>
+            <a class="btn btn--ghost" href="#galeria" data-icon="camera">Zobacz wszystkie zdjęcia</a>
           </div>
         </section>
 
@@ -350,6 +356,7 @@
             <li><a href="#obok">Co jeszcze jest przy stopniu</a></li>
             <li><a href="#ryzyka">Ryzyka</a></li>
             <li><a href="#kroki">Co trzeba zrobić</a></li>
+            <li><a href="#galeria">Galeria zdjęć</a></li>
           </ol>
         </div>
         <div class="panel">
@@ -417,6 +424,7 @@
   </div>
 
   <script src="data/config.js"></script>
+  <script src="data/reportaze.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/artykul.js"></script>
 </body>

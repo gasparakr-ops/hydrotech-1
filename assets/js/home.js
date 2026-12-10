@@ -144,13 +144,13 @@
   function card(r) {
     var ci = HT.coverIndex(r);
     var n = (r.zdjecia || []).length;
-    var url = "reportaz.html?id=" + encodeURIComponent(r.id);
+    var url = HT.reportUrl(r);
     return '<article class="card reveal">' +
       '<div class="card__media">' + HT.imgTag(r, ci, 'loading="lazy" decoding="async" width="800" height="500"', true) +
       (r.demo ? '<span class="card__demo">Przykład</span>' : "") +
       (n ? '<span class="card__photos">' + icon("camera") + n + " zdj.</span>" : "") + "</div>" +
       '<div class="card__body">' + HT.badges(r) +
-      '<h3 class="card__title"><a href="' + url + '">' + esc(r.tytul) + "</a></h3>" +
+      '<h3 class="card__title"><a href="' + esc(url) + '">' + esc(r.tytul) + "</a></h3>" +
       '<p class="card__lead">' + esc(r.lead || r.podtytul || "") + "</p>" +
       '<div class="meta">' +
       (r.rzeka ? "<span>" + icon("river") + esc(r.rzeka) + "</span>" : "") +
@@ -276,7 +276,7 @@
         year = y;
       }
       html += '<li style="--c:' + esc(HT.typ((r.typy || [])[0]).kolor) + '"><time datetime="' + esc(r.data) + '">' + esc(HT.fmtDate(r.data)) + "</time>" +
-        '<a href="reportaz.html?id=' + encodeURIComponent(r.id) + '">' + esc(r.tytul) + "</a><small>" +
+        '<a href="' + esc(HT.reportUrl(r)) + '">' + esc(r.tytul) + "</a><small>" +
         esc([r.rzeka, r.wojewodztwo].filter(Boolean).join(" · ")) + "</small></li>";
     });
     if (year !== null) html += "</ol>";

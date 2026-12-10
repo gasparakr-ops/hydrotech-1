@@ -17,6 +17,12 @@
     return;
   }
 
+  // Reportaż ma własną podstronę – przejdź od razu do niej
+  if (rep.strona) {
+    location.replace(rep.strona);
+    return;
+  }
+
   document.title = rep.tytul + " – fotoreportaż | HYDROTECH";
   var metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && rep.lead) metaDesc.setAttribute("content", rep.lead);
@@ -99,8 +105,8 @@
   // Poprzedni / następny
   if (newer || older) {
     html += '<div class="container" style="padding-bottom:72px"><nav class="pager" aria-label="Inne reportaże">' +
-      (older ? '<a class="prev" href="reportaz.html?id=' + encodeURIComponent(older.id) + '"><small>← Wcześniejszy wyjazd</small><strong>' + esc(older.tytul) + "</strong></a>" : "<span></span>") +
-      (newer ? '<a class="next" href="reportaz.html?id=' + encodeURIComponent(newer.id) + '"><small>Późniejszy wyjazd →</small><strong>' + esc(newer.tytul) + "</strong></a>" : "") +
+      (older ? '<a class="prev" href="' + esc(HT.reportUrl(older)) + '"><small>← Wcześniejszy wyjazd</small><strong>' + esc(older.tytul) + "</strong></a>" : "<span></span>") +
+      (newer ? '<a class="next" href="' + esc(HT.reportUrl(newer)) + '"><small>Późniejszy wyjazd →</small><strong>' + esc(newer.tytul) + "</strong></a>" : "") +
       "</nav></div>";
   }
 

@@ -16,10 +16,11 @@
  * "wspolrzedne" – [szerokość, długość] geograficzna, np. skopiowane z Google Maps / OpenStreetMap
  * "data" – data wyjazdu w formacie RRRR-MM-DD
  *
- * "zrodla" – (opcjonalnie) lista źródeł danych technicznych: { nazwa: "...", url: "..." }
- *
- * UWAGA: dane techniczne Stopnia Wodnego Kościuszko pochodzą z Wikipedii – warto je potwierdzić
- * u zarządcy obiektu (Wody Polskie). Ostatni akapit relacji to szkic do poprawienia przez uczestników.
+ * "strona" – (opcjonalnie) własna podstrona HTML reportażu, np. "artykul-stopien-kosciuszko.html".
+ *   Jeśli jest, link z głównej strony i z mapy prowadzi prosto do niej, a na jej końcu
+ *   pokazuje się galeria wszystkich zdjęć z listy "zdjecia" (element z atrybutem data-galeria="<id>").
+ * "tresc", "parametry", "zrodla" – (opcjonalnie) tekst, tabela danych technicznych i ich źródła
+ *   na zwykłej stronie reportażu (reportaz.html), gdy reportaż nie ma własnej podstrony.
  */
 window.HYDROTECH_REPORTAZE = [
   {
@@ -33,31 +34,9 @@ window.HYDROTECH_REPORTAZE = [
     wspolrzedne: [50.0308, 19.8192],
     data: "2026-11-28",
     autorzy: ["Zespół HYDROTECH"],
-    artykul: {
-      tytul: "Stopień Wodny Kościuszko – brama do taniego transportu Wisłą",
-      opis: "Relacja z wyjścia i analiza inwestycyjna: barki, dwa porty, przychody.",
-      url: "artykul-stopien-kosciuszko.html"
-    },
+    strona: "artykul-stopien-kosciuszko.html",
     lead:
-      "Stopień wodny na Wiśle tuż przy zachodniej granicy Krakowa – z jazem, śluzą komorową, przepławką dla ryb i małą elektrownią wodną.",
-    tresc: [
-      "Stopień Wodny Kościuszko oddano do użytku w 1990 roku. Leży w gminie Liszki, przy zachodniej granicy Krakowa, i jest jednym z elementów kaskady Górnej Wisły – powyżej znajduje się stopień Łączany, a poniżej stopień Dąbie.",
-      "W skład stopnia wchodzą: trójprzęsłowy jaz o przęsłach szerokości 32 m, śluza komorowa o długości 190 m i szerokości 12 m, zapora ziemna, sterownia, przepławka dla ryb oraz mała elektrownia wodna o mocy ok. 3 MW. Nad stopniem przebiega most zachodniej obwodnicy Krakowa w ciągu autostrady A4.",
-      "Tuż poniżej stopnia znajduje się krakowski tor kajakarstwa górskiego, a przez śluzę prowadzi trasa tramwaju wodnego z centrum Krakowa do Tyńca.",
-      "Pojechaliśmy tam 28 listopada 2026 r., zaraz po pierwszym śniegu. Zaczęliśmy przy sterowni i torze kajakarstwa górskiego Kolna, na którym mimo zimy trenowali kajakarze. Potem przeszliśmy wałem nad Wisłą do wylotów elektrowni wodnej i na teren śluzy, gdzie z bliska oglądaliśmy klapy zwrotne na wylotach, hydrauliczne mechanizmy napędowe zamknięć, kraty i zapas belek zamknięć remontowych. Z kładki przy moście autostrady A4 zobaczyliśmy z góry wrota wsporne śluzy, filary jazu i kanał podejściowy, a na koniec wróciliśmy koroną wału i zrobiliśmy wspólne zdjęcie na schodach."
-    ],
-    parametry: {
-      "Rzeka": "Wisła",
-      "Oddanie do użytku": "1990",
-      "Jaz": "3 przęsła × 32 m",
-      "Śluza (dł. × szer.)": "190 × 12 m",
-      "Spad": "4,4 m",
-      "Elektrownia wodna": "ok. 3 MW",
-      "Pozostałe elementy": "zapora ziemna, przepławka, sterownia"
-    },
-    zrodla: [
-      { nazwa: "Wikipedia – Stopień Wodny Kościuszko", url: "https://pl.wikipedia.org/wiki/Stopie%C5%84_Wodny_Ko%C5%9Bciuszko" }
-    ],
+      "Relacja z naszego wyjścia terenowego i analiza inwestycyjna. Sprawdziliśmy, jaka barka zmieści się w śluzach od Oświęcimia do Krakowa, ile mogą zarobić przewozy i ile kosztowałyby dwa tanie porty z jednym dźwigiem.",
     okladka: 0,
     miniatury: true,
     zdjecia: [

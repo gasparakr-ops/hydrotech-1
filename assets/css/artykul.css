@@ -142,3 +142,13 @@
   .relacja { padding: 18px 16px 4px; }
   .afig--gallery .afig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Galeria wszystkich zdjęć na końcu artykułu: równa siatka, zdjęcia po kolei od lewej do prawej */
+.agallery .gallery { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.agallery .gallery__item { margin: 0; aspect-ratio: 4 / 3; background: var(--sky-200); }
+.agallery .gallery__item img { height: 100%; object-fit: cover; }
+.agallery .gallery__cap { font-size: 13px; padding: 24px 10px 8px; }
+.atext .agallery__note { font-size: 15px; color: var(--muted); margin: 0; }
+@media (max-width: 640px) {
+  .agallery .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}

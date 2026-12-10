@@ -1,19 +1,43 @@
-/* HYDROTECH – artykuł: nagłówek/stopka (HT.initChrome) i powiększanie zdjęć w tekście */
+/* HYDROTECH – artykuł: nagłówek/stopka (HT.initChrome), galeria wszystkich zdjęć i powiększanie zdjęć */
 (function () {
   "use strict";
   var HT = window.HT;
   if (HT && HT.initChrome) HT.initChrome();
 
-  var btns = Array.prototype.slice.call(document.querySelectorAll(".afig__btn"));
+  /* ---------- Galeria wszystkich zdjęć reportażu (z data/reportaze.js) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-galeria]"), function (box) {
+    var rep = HT && HT.findReportaz ? HT.findReportaz(box.getAttribute("data-galeria")) : null;
+    var list = rep ? rep.zdjecia || [] : [];
+    var section = box.closest("section");
+    if (!list.length) {
+      if (section) section.hidden = true;
+      return;
+    }
+    box.innerHTML = list.map(function (z, i) {
+      var cap = z.opis || "Zdjęcie " + (i + 1);
+      return '<button type="button" class="gallery__item" data-cap="' + HT.esc(cap) + '" aria-label="Powiększ zdjęcie: ' + HT.esc(cap) + '">' +
+        HT.imgTag(rep, i, 'loading="lazy" decoding="async" width="800" height="533"', true) +
+        (z.opis ? '<span class="gallery__cap">' + HT.esc(z.opis) + "</span>" : "") + "</button>";
+    }).join("");
+    var count = section && section.querySelector("[data-galeria-liczba]");
+    if (count) count.textContent = list.length + " " + HT.plural(list.length, "zdjęcie", "zdjęcia", "zdjęć") + ". ";
+  });
+
+  /* ---------- Powiększanie: zdjęcia w tekście i galeria to dwa osobne pokazy ---------- */
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".afig__btn, [data-galeria] .gallery__item"));
   var lb = document.getElementById("lightbox");
   if (!btns.length || !lb) return;
 
   var title = (document.querySelector(".rhead h1") || {}).textContent || "";
-  var photos = btns.map(function (b, i) {
+  var groups = { tekst: [], galeria: [] };
+  btns.forEach(function (b) {
     var img = b.querySelector("img");
-    b.dataset.i = i;
-    return { src: img.dataset.full || img.src, alt: img.alt, cap: b.getAttribute("data-cap") || img.alt };
+    var g = b.closest("[data-galeria]") ? "galeria" : "tekst";
+    b.dataset.g = g;
+    b.dataset.i = groups[g].length;
+    groups[g].push({ src: img.dataset.full || img.src, alt: img.alt, cap: b.getAttribute("data-cap") || img.alt });
   });
+  var photos = groups.tekst;
 
   var lbImg = document.getElementById("lb-img");
   var lbCap = document.getElementById("lb-cap");
@@ -37,7 +61,8 @@
       im.src = photos[(k + photos.length) % photos.length].src;
     });
   }
-  function open(i) {
+  function open(g, i) {
+    photos = groups[g];
     lastFocus = document.activeElement;
     show(i);
     lb.hidden = false;
@@ -53,7 +78,7 @@
   }
 
   btns.forEach(function (b) {
-    b.addEventListener("click", function () { open(+b.dataset.i); });
+    b.addEventListener("click", function () { open(b.dataset.g, +b.dataset.i); });
   });
   document.getElementById("lb-close").addEventListener("click", close);
   document.getElementById("lb-prev").addEventListener("click", function () { show(current - 1); });

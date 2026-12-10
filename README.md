@@ -57,7 +57,7 @@ Gdy pole `plik` jest puste albo pliku nie ma, strona pokazuje grafikę zastępcz
 
 **Osoby na zdjęciach:** publikuj zdjęcia, na których da się rozpoznać ludzi, tylko za ich zgodą (RODO).
 
-> ℹ️ Dane techniczne w reportażu **Stopień Wodny Kościuszko** pochodzą z Wikipedii (źródło jest podane na stronie reportażu). Warto je potwierdzić u zarządcy obiektu. Ostatni akapit relacji to szkic napisany na podstawie zdjęć, więc poprawcie go po swojemu.
+> ℹ️ Reportaż **Stopień Wodny Kościuszko** ma własną podstronę: `artykul-stopien-kosciuszko.html` (pole `strona` w `data/reportaze.js`). Link z głównej strony i z mapy prowadzi prosto do niej, a stary adres `reportaz.html?id=stopien-kosciuszko` przekierowuje tam automatycznie. Galeria na końcu artykułu bierze zdjęcia z listy `zdjecia`, więc żeby dodać albo usunąć zdjęcie z galerii, wystarczy zmienić tę listę.
 
 ## Podgląd na własnym komputerze
 
