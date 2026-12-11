@@ -152,3 +152,24 @@
 @media (max-width: 640px) {
   .agallery .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
+
+/* ---------- Ciekawostka: porty (ciekawostka-porty.html) ---------- */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 8px; }
+.fact { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--wisie-blue); border-radius: var(--radius-lg); padding: 16px 18px; }
+.fact__label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wisie-blue); margin-bottom: 6px; }
+.atext .fact p { margin: 0; font-size: 15.5px; }
+.afig--drawings .afig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.afig--drawings img, .afig--drawing img { aspect-ratio: 1000 / 707; object-fit: contain; background: #fff; height: auto; }
+.afig--drawings .afig__btn, .afig--drawing .afig__btn { background: #fff; border: 1px solid var(--line); }
+.downloads { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.downloads li { margin: 0; }
+.downloads a { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: start; padding: 12px 14px; border: 1px solid var(--sky-200); border-radius: var(--radius-lg); background: var(--sky-50); color: var(--pk-navy); text-decoration: none; height: 100%; }
+.downloads a:hover { border-color: var(--wisie-blue); background: #fff; }
+.downloads a svg { width: 20px; height: 20px; grid-row: span 2; margin-top: 1px; color: var(--wisie-blue); }
+.downloads strong { font-size: 15px; }
+.downloads span { grid-column: 2; font-size: 13px; color: var(--ink-2, #4a5a70); }
+.chance--curio .btn { margin-top: 12px; }
+.chance--curio p { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .facts, .downloads, .afig--drawings .afig__grid { grid-template-columns: minmax(0, 1fr); }
+}
